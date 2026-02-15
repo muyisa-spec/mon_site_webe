@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Manager - Signalement</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="emergency-dot"></span>
+            <h1>Emergency Manager Pro+</h1>
+        </div>
+        <div class="header-controls">
+            <span class="user-badge">👤 UTILISATEUR</span>
+            <button id="themeToggle" class="theme-toggle">🌙</button>
+            <button id="logoutBtn" class="logout-btn">Déconnexion</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="user-welcome">
+                <h2>Signaler une urgence</h2>
+                <p>Remplissez le formulaire ci-dessous</p>
+            </div>
+
+            <form id="emergencyForm" class="emergency-form">
+                <div class="form-group">
+                    <label for="photo">📸 Photo de preuve *</label>
+                    <div class="photo-upload-area" id="photoUploadArea">
+                        <input type="file" id="photo" accept="image/*" capture="environment" required>
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">📷</span>
+                            <p>Cliquez pour prendre une photo</p>
+                            <small>JPG, PNG - Max 5 Mo</small>
+                        </div>
+                        <div class="photo-preview" id="photoPreview"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">👤 Nom complet *</label>
+                    <input type="text" id="fullName" placeholder="Jean Dupont" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyType">⚠️ Type d'urgence *</label>
+                    <select id="emergencyType" required>
+                        <option value="">Sélectionnez...</option>
+                        <option value="incendie">🔥 Incendie</option>
+                        <option value="inondation">💧 Inondation</option>
+                        <option value="accident">🚗 Accident</option>
+                        <option value="autre">📌 Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">📍 Adresse *</label>
+                    <input type="text" id="address" placeholder="Numéro et rue" required>
+                </div>
+
+                <div class="address-grid">
+                    <input type="text" id="city" placeholder="Ville *" required>
+                    <input type="text" id="commune" placeholder="Commune *" required>
+                    <input type="text" id="quartier" placeholder="Quartier *" required>
+                    <input type="text" id="cellule" placeholder="Cellule *" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">📝 Description *</label>
+                    <textarea id="description" rows="4" placeholder="Décrivez la situation..." minlength="10" required></textarea>
+                    <div class="char-counter" id="charCounter">0/500</div>
+                </div>
+
+                <div class="form-group">
+                    <label>📍 Position GPS</label>
+                    <div class="gps-container">
+                        <div class="gps-status">
+                            <span>📍</span>
+                            <span id="gpsCoordinates">Recherche...</span>
+                        </div>
+                        <button type="button" id="refreshGps" class="btn-secondary">Rafraîchir</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div id="map" class="emergency-map"></div>
+                </div>
+
+                <button type="submit" class="btn-emergency">
+                    🚨 SIGNALER L'URGENCE
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <span class="notification-icon">✅</span>
+            <span class="notification-message"></span>
+        </div>
+    </div>
+
+    <audio id="notificationSound" preload="auto">
+        <source src="data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwP////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs7+3yAAAAAAAAAAAAAAAAAAAA//sQZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAAACAAANIAAAAQAAAaQAAAAgAAA0gAAABAAABpAAAAACAAANIAAAAQAAAaQAAAAgAAA0gAAABAAABpAAAAACAAANIAAAAQAAAaQAAAAgAAA0gA=" type="audio/mp3">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
